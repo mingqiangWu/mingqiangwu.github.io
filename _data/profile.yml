@@ -13,12 +13,13 @@ portrait_url: /assets/portrait.jpg
 portrait_alt: Mingqiang Wu in a navy blazer
 
 short_bio: >-
-  I am a master’s student at the Institute of Computing Technology, Chinese Academy of Sciences.
-research:
-  - area: World models
-    topics: Video generation
-  - area: Efficient machine learning
-    topics: Caching, model optimization, and quantization
+  Hi, I’m Mingqiang Wu. I have been a master’s student at the Institute of
+  Computing Technology, Chinese Academy of Sciences (ICT, CAS), since September 2025.
+  I completed my undergraduate studies at China University of Mining and Technology,
+  Beijing (2021–2025).
+research_summary: >-
+  My research focuses on world models for video generation and on efficient machine
+  learning, particularly caching, model optimization, and quantization for generative models.
 
 education:
   - name: Institute of Computing Technology, Chinese Academy of Sciences

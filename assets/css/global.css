@@ -32,8 +32,8 @@ body {
     font: 400 0.94rem / 1.6 Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
-h1, h2, h3, p, ul, dl, dd { margin: 0; }
-h1, h2, h3, strong, dt { color: var(--ink); }
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3, strong { color: var(--ink); }
 a { color: var(--link); text-decoration: none; text-underline-offset: 0.18em; }
 a:hover { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
@@ -149,22 +149,6 @@ a:hover { text-decoration: underline; }
 
 .text-profile-bio { margin-top: 0.65rem; }
 
-.research-areas {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: 0.75rem;
-    margin-top: 1.05rem;
-}
-
-.research-areas > div {
-    padding: 0.45rem 0.8rem;
-    border-left: 2px solid #93afcc;
-    background: #f2f6fa;
-}
-
-.research-areas dt { font-size: 0.88rem; font-weight: 650; }
-.research-areas dd { color: var(--muted); font-size: 0.83rem; }
-
 .experience-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; }
 .experience-card section + section { padding-left: 1.35rem; border-left: 1px solid var(--rule); }
 .experience-card h2 { font-size: 1.06rem; }
@@ -264,10 +248,6 @@ a:hover { text-decoration: underline; }
     .profile-information h1 span { display: inline-block; margin: 0 0 0 0.15em; }
     .profile-links { margin-top: 0.38rem; padding-top: 0; border: 0; }
     .profile-platforms { justify-content: flex-start; }
-}
-
-@media (max-width: 34rem) {
-    .research-areas { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
 }
 
 @media (max-width: 23rem) {
