@@ -1,0 +1,12 @@
+<section id="about" class="card card-body" aria-labelledby="about-heading">
+    <h2 id="about-heading">About Me</h2>
+    <p class="text-profile-bio">{{ site.data.profile.short_bio | escape }}</p>
+    <dl class="research-areas" aria-label="Research interests">
+        {% for interest in site.data.profile.research %}
+        <div>
+            <dt>{{ interest.area | escape }}</dt>
+            <dd>{{ interest.topics | escape }}</dd>
+        </div>
+        {% endfor %}
+    </dl>
+</section>

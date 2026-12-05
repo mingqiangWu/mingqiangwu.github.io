@@ -1,0 +1,10 @@
+<section id="publications" class="card" aria-labelledby="publications-heading">
+    <header class="card-heading">
+        <h2 id="publications-heading">Selected Publications</h2>
+        <a href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
+    </header>
+    {% for item in include.publications %}
+        {% include widgets/publication_item.html item=item %}
+    {% endfor %}
+    <p class="publication-note">* Equal contribution</p>
+</section>

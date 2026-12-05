@@ -1,0 +1,11 @@
+title: Mingqiang Wu · 伍明强
+description: >-
+  Mingqiang Wu (伍明强), master’s student at the Institute of Computing Technology,
+  Chinese Academy of Sciences. Research on world models for video generation and efficient machine learning.
+url: https://mingqiangwu.github.io
+baseurl: ""
+timezone: Asia/Shanghai
+markdown: kramdown
+
+collections:
+  - publications

@@ -1,0 +1,45 @@
+primary_name: Mingqiang Wu
+secondary_name: 伍明强
+navbar_name: Mingqiang Wu
+positions:
+  - name: Master’s student
+  - name: ICT, Chinese Academy of Sciences
+
+email: wumingqiang25e@ict.ac.cn
+github: https://github.com/mingqiangWu?tab=repositories
+gscholar: https://scholar.google.com/citations?user=Y9EZn2oAAAAJ&hl=zh-CN
+
+portrait_url: /assets/portrait.jpg
+portrait_alt: Mingqiang Wu in a navy blazer
+
+short_bio: >-
+  I am a master’s student at the Institute of Computing Technology, Chinese Academy of Sciences.
+research:
+  - area: World models
+    topics: Video generation
+  - area: Efficient machine learning
+    topics: Caching, model optimization, and quantization
+
+education:
+  - name: Institute of Computing Technology, Chinese Academy of Sciences
+    name_zh: 中国科学院计算技术研究所
+    position: Master’s student
+    date: Sep 2025 – Present
+  - name: "China University of Mining and Technology, Beijing"
+    name_zh: 中国矿业大学（北京）
+    position: Undergraduate studies
+    date: 2021 – 2025
+
+awards:
+  - name: First-Class Academic Scholarship
+    detail: University of Chinese Academy of Sciences
+    name_zh: 中国科学院大学一等学业奖学金
+    date: "2026"
+  - name: "First Prize, National Smart Car Competition"
+    detail: Team captain
+    name_zh: 智能车竞赛全国一等奖（队长）
+    date: "2024"
+  - name: "Second Prize, National Smart Car Competition"
+    detail: Team captain
+    name_zh: 智能汽车竞赛全国二等奖（队长）
+    date: "2023"

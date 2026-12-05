@@ -1,169 +1,24 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mingqiang Wu (伍明强), master’s student at ICT, Chinese Academy of Sciences. Research on world models for video generation and efficient machine learning.">
-  <meta name="theme-color" content="#ffffff">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Mingqiang Wu · 伍明强">
-  <meta property="og:description" content="World models for video generation and efficient machine learning. Research, publications, education, and honors.">
-  <meta property="og:url" content="https://mingqiangwu.github.io/">
-  <meta property="og:image" content="https://mingqiangwu.github.io/assets/portrait.jpg">
-  <meta property="og:image:alt" content="Portrait of Mingqiang Wu">
-  <link rel="canonical" href="https://mingqiangwu.github.io/">
-  <link rel="stylesheet" href="styles.css">
-  <title>Mingqiang Wu · 伍明强</title>
-</head>
-<body id="top">
-  <a class="skip-link" href="#about">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap masthead">
-      <a class="site-name" href="#top">Mingqiang Wu</a>
-      <nav aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#publications">Publications</a>
-        <a href="#education">Education</a>
-        <a href="#honors">Awards</a>
-      </nav>
-    </div>
-  </header>
+---
+layout: default
+title: Mingqiang Wu · 伍明强
+navbar_title: Home
+---
 
-  <div class="wrap page-grid">
-    <aside class="profile" aria-label="Portrait and links">
-      <img class="portrait" src="assets/portrait.jpg" width="576" height="720" alt="Mingqiang Wu in a navy blazer">
-      <address class="profile-links">
-        <a class="profile-email" href="mailto:wumingqiang25e@ict.ac.cn">wumingqiang25e@ict.ac.cn</a>
-        <a href="https://github.com/mingqiangWu?tab=repositories">GitHub <span aria-hidden="true">↗</span></a>
-        <a href="https://scholar.google.com/citations?user=Y9EZn2oAAAAJ&amp;hl=zh-CN">Google Scholar <span aria-hidden="true">↗</span></a>
-      </address>
+<div class="home-grid">
+    <aside class="profile-column" aria-labelledby="name">
+        {% include widgets/profile_card_mini.html %}
     </aside>
 
-    <main>
-      <section id="about" class="about" aria-labelledby="name">
-        <h1 id="name">Mingqiang Wu <span lang="zh-Hans">伍明强</span></h1>
-        <p class="bio">I am a master’s student at the Institute of Computing Technology, Chinese Academy of Sciences.</p>
-        <dl class="research-areas" aria-label="Research interests">
-          <div>
-            <dt>World models</dt>
-            <dd>Video generation</dd>
-          </div>
-          <div>
-            <dt>Efficient machine learning</dt>
-            <dd>Caching, model optimization, and quantization</dd>
-          </div>
-        </dl>
-      </section>
+    <div class="home-content">
+        {% include widgets/profile_card_bio_only.html %}
 
-      <section id="publications" class="content-section" aria-labelledby="publications-heading">
-        <div class="section-heading">
-          <h2 id="publications-heading">Selected Publications</h2>
-          <p><span aria-hidden="true">*</span> Equal contribution</p>
-        </div>
+        {% if site.data.display.homepage.show_experience %}
+            {% include widgets/experience_card.html %}
+        {% endif %}
 
-        <article class="paper" aria-labelledby="echo-forcing-title">
-          <!-- Teaser from the official Echo-Forcing repository. -->
-          <figure class="paper-figure">
-            <img src="assets/echo-forcing.jpg" alt="Echo-Forcing examples of recalling a scene during long video generation" decoding="async">
-          </figure>
-          <div class="paper-details">
-            <p class="venue">arXiv · 2026</p>
-            <h3 id="echo-forcing-title"><a href="https://arxiv.org/abs/2605.16003">Echo-Forcing: Lifecycle-Aware KV Memory Management for Interactive Autoregressive Long-Video Generation</a></h3>
-            <p class="authors"><strong>Mingqiang Wu</strong><sup aria-label="equal contribution">*</sup>, Weilun Feng<sup aria-label="equal contribution">*</sup>, Zhefeng Zhang, Haotong Qin, Guoxin Fan, Xiaokun Liu, Zhulin An, Libo Huang, Yongjun Xu, Chuanguang Yang</p>
-            <p class="paper-summary">Manages a bounded KV cache so that interactive video generation can recall earlier scenes and transition to new ones.</p>
-            <ul class="paper-links" aria-label="Echo-Forcing resources">
-              <li><a href="https://arxiv.org/abs/2605.16003" aria-label="Echo-Forcing paper">Paper <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://github.com/mingqiangWu/Echo-Forcing" aria-label="Echo-Forcing code">Code <span aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="paper" aria-labelledby="fast-sam3d-title">
-          <!-- Teaser from the official Fast-SAM3D repository. -->
-          <figure class="paper-figure">
-            <img src="assets/fast-sam3d.jpg" alt="Examples and comparison of single-image 3D reconstruction with Fast-SAM3D" loading="lazy" decoding="async">
-          </figure>
-          <div class="paper-details">
-            <p class="venue">ICML · 2026</p>
-            <h3 id="fast-sam3d-title"><a href="https://proceedings.mlr.press/v306/feng26t.html">Fast-SAM3D: 3Dfy Anything in Images but Faster</a></h3>
-            <p class="authors">Weilun Feng<sup aria-label="equal contribution">*</sup>, <strong>Mingqiang Wu</strong><sup aria-label="equal contribution">*</sup>, Zhiliang Chen, Chuanguang Yang, Haotong Qin, Yuqi Li, Xiaokun Liu, Guoxin Fan, Libo Huang, Yulun Zhang, Michele Magno, Yongjun Xu, Zhulin An</p>
-            <p class="paper-summary">Speeds up single-image 3D reconstruction by adapting computation to the needs of each stage of SAM3D.</p>
-            <ul class="paper-links" aria-label="Fast-SAM3D resources">
-              <li><a href="https://proceedings.mlr.press/v306/feng26t.html" aria-label="Fast-SAM3D paper">Paper <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://github.com/wlfeng0509/Fast-SAM3D" aria-label="Fast-SAM3D code">Code <span aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="paper" aria-labelledby="quantvggt-title">
-          <!-- Teaser from the official QuantVGGT repository. -->
-          <figure class="paper-figure">
-            <img src="assets/quantvggt.jpg" alt="QuantVGGT comparisons of low-bit and full-precision 3D reconstruction" loading="lazy" decoding="async">
-          </figure>
-          <div class="paper-details">
-            <p class="venue">ICLR · 2026</p>
-            <h3 id="quantvggt-title"><a href="https://arxiv.org/abs/2509.21302">Quantized Visual Geometry Grounded Transformer</a></h3>
-            <p class="authors">Weilun Feng<sup aria-label="equal contribution">*</sup>, Haotong Qin<sup aria-label="equal contribution">*</sup>, <strong>Mingqiang Wu</strong><sup aria-label="equal contribution">*</sup>, Chuanguang Yang, Yuqi Li, Xiangqi Li, Zhulin An, Libo Huang, Yulun Zhang, Michele Magno, Yongjun Xu</p>
-            <p class="paper-summary">Uses post-training quantization to reduce the memory and inference cost of VGGT while preserving 3D reconstruction quality.</p>
-            <ul class="paper-links" aria-label="QuantVGGT resources">
-              <li><a href="https://arxiv.org/abs/2509.21302" aria-label="QuantVGGT paper">Paper <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://github.com/wlfeng0509/QuantVGGT" aria-label="QuantVGGT code">Code <span aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
-        </article>
-      </section>
-
-      <section id="education" class="content-section" aria-labelledby="education-heading">
-        <div class="section-heading"><h2 id="education-heading">Education</h2></div>
-        <ul class="timeline">
-          <li>
-            <span class="timeline-date"><time datetime="2025-09">Sep 2025</time> – Present</span>
-            <div>
-              <strong>Institute of Computing Technology, Chinese Academy of Sciences</strong>
-              <p>Master’s student <span aria-hidden="true">·</span> <span lang="zh-Hans">中国科学院计算技术研究所</span></p>
-            </div>
-          </li>
-          <li>
-            <span class="timeline-date"><time datetime="2021">2021</time> – <time datetime="2025">2025</time></span>
-            <div>
-              <strong>China University of Mining and Technology, Beijing</strong>
-              <p>Undergraduate studies <span aria-hidden="true">·</span> <span lang="zh-Hans">中国矿业大学（北京）</span></p>
-            </div>
-          </li>
-        </ul>
-      </section>
-
-      <section id="honors" class="content-section" aria-labelledby="honors-heading">
-        <div class="section-heading"><h2 id="honors-heading">Honors &amp; Awards</h2></div>
-        <ul class="timeline">
-          <li>
-            <time class="timeline-date" datetime="2026">2026</time>
-            <div>
-              <strong>First-Class Academic Scholarship</strong>
-              <p>University of Chinese Academy of Sciences <span aria-hidden="true">·</span> <span lang="zh-Hans">中国科学院大学一等学业奖学金</span></p>
-            </div>
-          </li>
-          <li>
-            <time class="timeline-date" datetime="2024">2024</time>
-            <div>
-              <strong>First Prize, National Smart Car Competition</strong>
-              <p>Team captain <span aria-hidden="true">·</span> <span lang="zh-Hans">智能车竞赛全国一等奖（队长）</span></p>
-            </div>
-          </li>
-          <li>
-            <time class="timeline-date" datetime="2023">2023</time>
-            <div>
-              <strong>Second Prize, National Smart Car Competition</strong>
-              <p>Team captain <span aria-hidden="true">·</span> <span lang="zh-Hans">智能汽车竞赛全国二等奖（队长）</span></p>
-            </div>
-          </li>
-        </ul>
-      </section>
-    </main>
-  </div>
-
-  <footer class="wrap site-footer">
-    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-  </footer>
-</body>
-</html>
+        {% if site.data.display.homepage.show_selected_publications %}
+            {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
+            {% include widgets/publication_card.html publications=pubs %}
+        {% endif %}
+    </div>
+</div>

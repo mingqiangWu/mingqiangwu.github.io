@@ -1,0 +1,19 @@
+{% assign profile = site.data.profile %}
+<div class="card profile-card">
+    <img class="portrait" src="{{ profile.portrait_url | relative_url }}" width="576" height="720" alt="{{ profile.portrait_alt | escape }}">
+    <div class="profile-information">
+        <h1 id="name">{{ profile.primary_name }} <span lang="zh-Hans">{{ profile.secondary_name }}</span></h1>
+        <div class="text-profile-position">
+            {% for position in profile.positions %}
+            <p>{{ position.name }}</p>
+            {% endfor %}
+        </div>
+        <address class="profile-links">
+            <a class="email-text" href="mailto:{{ profile.email | escape }}">{{ profile.email }}</a>
+            <div class="profile-platforms">
+                <a href="{{ profile.github | escape }}">GitHub <span aria-hidden="true">↗</span></a>
+                <a href="{{ profile.gscholar | escape }}">Google Scholar <span aria-hidden="true">↗</span></a>
+            </div>
+        </address>
+    </div>
+</div>

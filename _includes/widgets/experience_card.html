@@ -1,0 +1,31 @@
+<div class="card card-body experience-card">
+    <section id="education" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <ul class="timeline">
+            {% for item in site.data.profile.education %}
+            <li>
+                <div class="timeline-main">
+                    <strong>{{ item.name | escape }}</strong>
+                    <span class="timeline-date">{{ item.date | escape }}</span>
+                </div>
+                <p>{{ item.position | escape }} <span aria-hidden="true">·</span> <span lang="zh-Hans">{{ item.name_zh | escape }}</span></p>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section id="honors" aria-labelledby="honors-heading">
+        <h2 id="honors-heading">Honors &amp; Awards</h2>
+        <ul class="timeline">
+            {% for item in site.data.profile.awards %}
+            <li>
+                <div class="timeline-main">
+                    <strong>{{ item.name | escape }}</strong>
+                    <time class="timeline-date" datetime="{{ item.date }}">{{ item.date }}</time>
+                </div>
+                <p>{{ item.detail | escape }} <span aria-hidden="true">·</span> <span lang="zh-Hans">{{ item.name_zh | escape }}</span></p>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+</div>

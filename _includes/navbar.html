@@ -1,0 +1,10 @@
+<header class="navbar">
+    <div class="container-lg nav-inner">
+        <a class="navbar-brand" href="{{ '/' | relative_url }}">{{ site.data.profile.navbar_name | escape }}</a>
+        <nav aria-label="Main navigation">
+            {% for item in site.data.navigation.pages %}
+            <a href="{{ item.url | relative_url }}"{% if item.name == page.navbar_title %} aria-current="page"{% endif %}>{{ item.name }}</a>
+            {% endfor %}
+        </nav>
+    </div>
+</header>

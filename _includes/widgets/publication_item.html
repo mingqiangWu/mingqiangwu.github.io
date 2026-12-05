@@ -1,0 +1,21 @@
+{% assign item = include.item %}
+{% assign title_id = item.key | append: '-title' %}
+<article class="publication-item{% if item.cover %} has-cover{% endif %}" aria-labelledby="{{ title_id }}">
+    {% if item.cover %}
+    <a class="publication-cover" href="{{ item.cover | relative_url }}" target="_blank" rel="noopener" aria-label="View full image for {{ item.title | escape }}">
+        <img src="{{ item.cover | relative_url }}" width="{{ item.cover_width }}" height="{{ item.cover_height }}"
+             alt="{{ item.cover_alt | escape }}" loading="lazy" decoding="async">
+    </a>
+    {% endif %}
+    <div class="publication-details">
+        <h3 id="{{ title_id }}"><a href="{{ item.links.Paper | escape }}">{{ item.title | escape }}</a></h3>
+        <p class="publication-authors">{% include widgets/author_list.html authors=item.authors %}</p>
+        <p class="publication-venue">{{ item.pub | escape }} <span aria-hidden="true">·</span> {{ item.pub_date }}</p>
+        <p class="publication-abstract">{{ item.abstract | escape }}</p>
+        <ul class="publication-links" aria-label="Resources for {{ item.title | escape }}">
+            {% for link in item.links %}
+            <li><a href="{{ link[1] | escape }}">{{ link[0] | escape }} <span aria-hidden="true">↗</span></a></li>
+            {% endfor %}
+        </ul>
+    </div>
+</article>
