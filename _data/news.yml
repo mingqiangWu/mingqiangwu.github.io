@@ -1,0 +1,12 @@
+- date: "2026-12-01"
+  paper: Echo-Forcing
+  conference: AAAI 2027
+  url: https://github.com/mingqiangWu/Echo-Forcing
+- date: "2026-05-01"
+  paper: Fast-SAM3D
+  conference: ICML 2026
+  url: https://github.com/wlfeng0509/Fast-SAM3D
+- date: "2026-01-26"
+  paper: QuantVGGT
+  conference: ICLR 2026
+  url: https://github.com/wlfeng0509/QuantVGGT

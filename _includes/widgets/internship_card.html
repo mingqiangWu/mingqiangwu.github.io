@@ -1,0 +1,15 @@
+<section id="internship" class="card card-body internship-card" aria-labelledby="internship-heading">
+    <h2 id="internship-heading">Internship Experience</h2>
+    <ul class="timeline">
+        {% for item in site.data.profile.internships %}
+        <li>
+            <strong class="institution-label">
+                <img class="institution-logo" src="{{ item.logo | relative_url }}" alt="" width="16" height="16">
+                <span>{{ item.name | escape }}</span>
+            </strong>
+            <p>{{ item.position | escape }}</p>
+            <span class="timeline-date">{{ item.date | escape }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+</section>

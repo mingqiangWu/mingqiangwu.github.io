@@ -73,6 +73,39 @@ a:hover { text-decoration: underline; }
 }
 
 .navbar-brand { color: var(--ink); font-size: 1.06rem; font-weight: 700; white-space: nowrap; }
+.nav-animation {
+    position: relative;
+    display: flex;
+    flex: 1 1 18rem;
+    min-width: 0;
+    max-width: 25rem;
+    height: 3.6rem;
+    margin-right: 1rem;
+    align-items: center;
+    pointer-events: none;
+}
+
+.nav-trajectory { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nav-trajectory path {
+    fill: none;
+    stroke: #7495b6;
+    stroke-width: 1.15;
+    stroke-dasharray: 3 4;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.nav-animation iframe {
+    position: relative;
+    display: block;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    background: transparent;
+}
+
+.nav-earth { width: 58%; transform: translateX(-12%) scaleX(-1); }
+.nav-suns { width: 42%; transform: translateX(20.5%); }
 .navbar nav { display: flex; flex-wrap: wrap; gap: 0.15rem clamp(0.8rem, 2.7vw, 1.65rem); }
 
 .navbar nav a {
@@ -94,7 +127,7 @@ a:hover { text-decoration: underline; }
     align-items: start;
 }
 
-.profile-column { position: sticky; top: var(--anchor-offset); min-width: 0; }
+.profile-column { display: grid; position: sticky; top: var(--anchor-offset); gap: 1.05rem; min-width: 0; }
 .home-content { display: grid; gap: 1.05rem; min-width: 0; }
 
 .card {
@@ -134,23 +167,38 @@ a:hover { text-decoration: underline; }
 .text-profile-position { color: var(--muted); font-size: 0.78rem; }
 
 .profile-links {
+    display: grid;
+    gap: 0.1rem;
     margin-top: 0.8rem;
     padding-top: 0.65rem;
     border-top: 1px solid var(--rule);
-    font-size: 0.77rem;
+    font-size: 0.83rem;
     font-style: normal;
     font-weight: 500;
+    text-align: left;
 }
 
-.profile-links a { padding-block: 0.25rem; }
-.email-text { display: inline-block; overflow-wrap: anywhere; }
-.profile-platforms { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.7rem; }
-.profile-platforms a { white-space: nowrap; }
+.profile-link {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 1.75rem;
+    padding: 0.18rem 0.1rem;
+}
+
+.ui-icon {
+    display: block;
+    flex: 0 0 auto;
+    width: 1rem;
+    height: 1rem;
+    object-fit: contain;
+    opacity: 0.8;
+}
 
 .text-profile-bio { margin-top: 0.65rem; }
 
 .experience-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; }
-.experience-card section + section { padding-left: 1.35rem; border-left: 1px solid var(--rule); }
+.experience-card > * + * { padding-left: 1.35rem; border-left: 1px solid var(--rule); }
 .experience-card h2 { font-size: 1.06rem; }
 .timeline { margin-top: 0.8rem; padding: 0; list-style: none; }
 .timeline li + li { margin-top: 0.7rem; }
@@ -158,6 +206,20 @@ a:hover { text-decoration: underline; }
 .timeline-main strong { font-size: 0.85rem; font-weight: 650; }
 .timeline-date { color: var(--muted); font-size: 0.74rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .timeline p { margin-top: 0.14rem; color: var(--muted); font-size: 0.76rem; line-height: 1.5; }
+.institution-label { display: flex; align-items: flex-start; gap: 0.35em; }
+.institution-label + .institution-label { margin-top: 0.16rem; }
+.institution-logo {
+    width: 1em;
+    height: 1em;
+    flex: none;
+    margin-top: 0.18em;
+    object-fit: contain;
+}
+
+.internship-card { padding: 1.02rem 1.1rem; }
+.internship-card h2 { font-size: 1.02rem; }
+.internship-card strong { font-size: 0.85rem; font-weight: 650; }
+.internship-card .timeline-date { display: block; margin-top: 0.24rem; }
 
 .card-heading {
     display: flex;
@@ -170,6 +232,25 @@ a:hover { text-decoration: underline; }
 }
 
 .card-heading a { font-size: 0.83rem; font-weight: 550; }
+
+.news-list {
+    padding: 0.48rem clamp(1rem, 2vw, 1.45rem);
+    list-style: none;
+}
+
+.news-list li {
+    display: grid;
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.25rem 0.8rem;
+    padding-block: 0.31rem;
+    font-size: 0.86rem;
+}
+
+.news-list time { color: var(--muted); font-size: 0.79rem; font-variant-numeric: tabular-nums; }
+.news-date { display: inline-flex; align-items: baseline; gap: 0.35rem; }
+.news-celebration { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.news-list strong { font-weight: 650; }
 
 .publication-item {
     display: grid;
@@ -197,21 +278,44 @@ a:hover { text-decoration: underline; }
 .publication-details h3 a { color: var(--link); }
 .publication-authors { margin-top: 0.36rem; color: var(--muted); font-size: 0.79rem; line-height: 1.55; }
 .publication-authors sup { font-size: 0.8em; line-height: 0; }
-.publication-venue { margin-top: 0.35rem; color: var(--ink); font-size: 0.8rem; font-weight: 650; }
+.publication-venue {
+    display: inline-block;
+    margin-bottom: 0.37rem;
+    padding: 0.1rem 0.46rem;
+    border: 1px solid #d7e5f4;
+    border-radius: 0.34rem;
+    background: #eaf2fb;
+    color: #184d80;
+    font-size: 0.77rem;
+    font-weight: 700;
+    line-height: 1.45;
+}
 .publication-abstract { margin-top: 0.35rem; font-size: 0.84rem; line-height: 1.55; }
 
 .publication-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.2rem 0.95rem;
-    margin-top: 0.15rem;
+    gap: 0.4rem;
+    margin-top: 0.55rem;
     padding: 0;
     font-size: 0.8rem;
     font-weight: 600;
     list-style: none;
 }
 
-.publication-links a { display: inline-flex; align-items: center; gap: 0.18rem; min-height: 1.85rem; }
+.publication-links a {
+    display: inline-flex;
+    min-width: 2rem;
+    min-height: 2rem;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 0.36rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.35rem;
+    background: #f8fafc;
+}
+
+.publication-links a:hover { border-color: #8daac8; background: #edf3fa; }
 
 .publication-note {
     padding: 0.7rem clamp(1rem, 2vw, 1.45rem);
@@ -223,6 +327,7 @@ a:hover { text-decoration: underline; }
 .publication-index { max-width: 60rem; margin-inline: auto; }
 .publication-index h1 { margin-bottom: 1rem; font-size: 1.7rem; }
 .publication-index > section + section { margin-top: 1.05rem; }
+.publication-index > .publication-note { padding-inline: 0; border-top: 0; }
 
 .footer { border-top: 1px solid var(--rule); background: var(--paper); }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; padding-block: 1rem; font-size: 0.78rem; }
@@ -230,27 +335,34 @@ a:hover { text-decoration: underline; }
 
 @media (max-width: 64rem) {
     .experience-card { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
-    .experience-card section + section { padding: 1.2rem 0 0; border-top: 1px solid var(--rule); border-left: 0; }
+    .experience-card > * + * { padding: 1.2rem 0 0; border-top: 1px solid var(--rule); border-left: 0; }
 }
 
 @media (max-width: 53rem) {
     .publication-item.has-cover { grid-template-columns: minmax(0, 1fr); row-gap: 0.85rem; }
 }
 
+@media (max-height: 47rem) {
+    .profile-column { position: static; }
+}
+
 @media (max-width: 47rem) {
     :root { --gutter: 1rem; --anchor-offset: 6rem; }
     .home-grid { grid-template-columns: minmax(0, 1fr); gap: 1.05rem; }
     .profile-column { position: static; }
-    .nav-inner { flex-direction: column; align-items: flex-start; gap: 0.05rem; padding-block: 0.38rem; }
+    .nav-inner { flex-wrap: wrap; gap: 0 0.6rem; padding-block: 0.2rem; }
+    .nav-animation { flex: 1 1 0; height: 2.75rem; }
+    .navbar nav { flex-basis: 100%; }
     .site-main { padding-top: 1rem; }
     .profile-card { display: grid; grid-template-columns: 5.7rem minmax(0, 1fr); gap: 0.9rem; align-items: center; text-align: left; }
     .profile-information h1 { margin-top: 0; }
     .profile-information h1 span { display: inline-block; margin: 0 0 0 0.15em; }
     .profile-links { margin-top: 0.38rem; padding-top: 0; border: 0; }
-    .profile-platforms { justify-content: flex-start; }
 }
 
 @media (max-width: 23rem) {
     .profile-card { grid-template-columns: 4.3rem minmax(0, 1fr); padding: 0.85rem; }
     .timeline-main { flex-wrap: wrap; }
+    .navbar nav { column-gap: 0.5rem; }
+    .navbar nav a { font-size: 0.78rem; }
 }

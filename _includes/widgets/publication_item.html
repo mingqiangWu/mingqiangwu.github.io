@@ -8,13 +8,25 @@
     </a>
     {% endif %}
     <div class="publication-details">
+        <p class="publication-venue">
+            {{ item.pub | escape }} {{ item.pub_date }}{% if item.presentation %} <span aria-hidden="true">·</span> {{ item.presentation | escape }}{% endif %}
+        </p>
         <h3 id="{{ title_id }}"><a href="{{ item.links.Paper | escape }}">{{ item.title | escape }}</a></h3>
         <p class="publication-authors">{% include widgets/author_list.html authors=item.authors %}</p>
-        <p class="publication-venue">{{ item.pub | escape }} <span aria-hidden="true">·</span> {{ item.pub_date }}</p>
         <p class="publication-abstract">{{ item.abstract | escape }}</p>
         <ul class="publication-links" aria-label="Resources for {{ item.title | escape }}">
             {% for link in item.links %}
-            <li><a href="{{ link[1] | escape }}">{{ link[0] | escape }} <span aria-hidden="true">↗</span></a></li>
+            <li>
+                <a href="{{ link[1] | escape }}" title="{{ link[0] | escape }}" aria-label="{{ link[0] | escape }} for {{ item.title | escape }}">
+                    {% if link[0] == "Paper" %}
+                        <img class="ui-icon" src="{{ '/assets/icons/file-lines.svg' | relative_url }}" width="16" height="16" alt="">
+                    {% elsif link[0] == "Code" %}
+                        <img class="ui-icon" src="{{ '/assets/icons/github.svg' | relative_url }}" width="16" height="16" alt="">
+                    {% else %}
+                        {{ link[0] | escape }}
+                    {% endif %}
+                </a>
+            </li>
             {% endfor %}
         </ul>
     </div>

@@ -3,9 +3,13 @@ key: echo-forcing
 title: "Echo-Forcing: Lifecycle-Aware KV Memory Management for Interactive Autoregressive Long-Video Generation"
 date: 2026-12-02 00:00:00 +0000
 selected: true
-pub: arXiv
-pub_date: 2026
-abstract: Manages a bounded KV cache so that interactive video generation can recall earlier scenes and transition to new ones.
+pub: AAAI
+pub_date: 2027
+presentation: Poster
+abstract: >-
+  Manages streaming memory for autoregressive video generation. Efficient memory
+  scheduling enables flexible interactions, including prompt switching, scene
+  transitions, and long-range scene recall.
 cover: /assets/echo-forcing.jpg
 cover_width: 700
 cover_height: 421

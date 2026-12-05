@@ -5,7 +5,11 @@ date: 2026-06-01 00:00:00 +0000
 selected: true
 pub: ICML
 pub_date: 2026
-abstract: Speeds up single-image 3D reconstruction by adapting computation to the needs of each stage of SAM3D.
+presentation: Poster
+abstract: >-
+  Accelerates single-image 3D reconstruction by adapting computation across
+  generation stages. The approach works with SAM3D and extends to TRELLIS
+  through Fast-TRELLIS.
 cover: /assets/fast-sam3d.jpg
 cover_width: 700
 cover_height: 444

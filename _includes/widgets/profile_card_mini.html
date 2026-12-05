@@ -9,11 +9,22 @@
             {% endfor %}
         </div>
         <address class="profile-links">
-            <a class="email-text" href="mailto:{{ profile.email | escape }}">{{ profile.email }}</a>
-            <div class="profile-platforms">
-                <a href="{{ profile.github | escape }}">GitHub <span aria-hidden="true">↗</span></a>
-                <a href="{{ profile.gscholar | escape }}">Google Scholar <span aria-hidden="true">↗</span></a>
-            </div>
+            <span class="profile-link">
+                <img class="ui-icon" src="{{ '/assets/icons/location-dot.svg' | relative_url }}" width="16" height="16" alt="">
+                {{ profile.location | escape }}
+            </span>
+            <a class="profile-link" href="mailto:{{ profile.email | escape }}" title="{{ profile.email | escape }}">
+                <img class="ui-icon" src="{{ '/assets/icons/envelope.svg' | relative_url }}" width="16" height="16" alt="">
+                Email
+            </a>
+            <a class="profile-link" href="{{ profile.github | escape }}">
+                <img class="ui-icon" src="{{ '/assets/icons/github.svg' | relative_url }}" width="16" height="16" alt="">
+                GitHub
+            </a>
+            <a class="profile-link" href="{{ profile.gscholar | escape }}">
+                <img class="ui-icon" src="{{ '/assets/icons/google-scholar.svg' | relative_url }}" width="16" height="16" alt="">
+                Google Scholar
+            </a>
         </address>
     </div>
 </div>

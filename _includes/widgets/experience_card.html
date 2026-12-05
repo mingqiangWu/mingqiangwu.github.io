@@ -5,10 +5,17 @@
             {% for item in site.data.profile.education %}
             <li>
                 <div class="timeline-main">
-                    <strong>{{ item.name | escape }}</strong>
+                    <strong>
+                        {% for institution in item.institutions %}
+                        <span class="institution-label">
+                            <img class="institution-logo" src="{{ institution.logo | relative_url }}" alt="" width="16" height="16">
+                            <span>{{ institution.name | escape }}{% unless forloop.last %} &amp;{% endunless %}</span>
+                        </span>
+                        {% endfor %}
+                    </strong>
                     <span class="timeline-date">{{ item.date | escape }}</span>
                 </div>
-                <p>{{ item.position | escape }} <span aria-hidden="true">·</span> <span lang="zh-Hans">{{ item.name_zh | escape }}</span></p>
+                <p>{{ item.position | escape }}</p>
             </li>
             {% endfor %}
         </ul>
@@ -23,7 +30,7 @@
                     <strong>{{ item.name | escape }}</strong>
                     <time class="timeline-date" datetime="{{ item.date }}">{{ item.date }}</time>
                 </div>
-                <p>{{ item.detail | escape }} <span aria-hidden="true">·</span> <span lang="zh-Hans">{{ item.name_zh | escape }}</span></p>
+                {% if item.detail %}<p>{{ item.detail | escape }}</p>{% endif %}
             </li>
             {% endfor %}
         </ul>

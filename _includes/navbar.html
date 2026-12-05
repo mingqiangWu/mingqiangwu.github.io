@@ -1,6 +1,13 @@
 <header class="navbar">
     <div class="container-lg nav-inner">
         <a class="navbar-brand" href="{{ '/' | relative_url }}">{{ site.data.profile.navbar_name | escape }}</a>
+        <div class="nav-animation" role="img" aria-label="A pixel Earth flies towards three orbiting suns.">
+            <svg class="nav-trajectory" viewBox="0 0 400 58" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 147 29 C 199 1, 255 56, 309 27" />
+            </svg>
+            <iframe class="nav-earth" src="{{ '/wandering-earth/' | relative_url }}" title="Pixel Earth" tabindex="-1" aria-hidden="true"></iframe>
+            <iframe class="nav-suns" src="{{ '/three-suns/' | relative_url }}" title="Three pixel suns" tabindex="-1" aria-hidden="true"></iframe>
+        </div>
         <nav aria-label="Main navigation">
             {% for item in site.data.navigation.pages %}
             <a href="{{ item.url | relative_url }}"{% if item.name == page.navbar_title %} aria-current="page"{% endif %}>{{ item.name }}</a>

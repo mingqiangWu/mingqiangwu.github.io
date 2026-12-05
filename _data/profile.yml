@@ -6,6 +6,7 @@ positions:
   - name: ICT, Chinese Academy of Sciences
 
 email: wumingqiang25e@ict.ac.cn
+location: Beijing, China
 github: https://github.com/mingqiangWu?tab=repositories
 gscholar: https://scholar.google.com/citations?user=Y9EZn2oAAAAJ&hl=zh-CN
 
@@ -22,25 +23,35 @@ research_summary: >-
   learning, particularly caching, model optimization, and quantization for generative models.
 
 education:
-  - name: Institute of Computing Technology, Chinese Academy of Sciences
-    name_zh: 中国科学院计算技术研究所
+  - institutions:
+      - name: Institute of Computing Technology, Chinese Academy of Sciences
+        logo: /assets/logos/ict.png
+      - name: University of Chinese Academy of Sciences
+        logo: /assets/logos/ucas.png
     position: Master’s student
     date: Sep 2025 – Present
-  - name: "China University of Mining and Technology, Beijing"
-    name_zh: 中国矿业大学（北京）
+  - institutions:
+      - name: "China University of Mining and Technology, Beijing"
+        logo: /assets/logos/cumtb.png
     position: Undergraduate studies
-    date: 2021 – 2025
+    date: Sep 2021 – Jun 2025
+
+internships:
+  - name: Tencent
+    logo: /assets/logos/qq.png
+    position: World Model Algorithm Intern
+    date: Oct 2026 – Present
 
 awards:
   - name: First-Class Academic Scholarship
     detail: University of Chinese Academy of Sciences
-    name_zh: 中国科学院大学一等学业奖学金
     date: "2026"
-  - name: "First Prize, National Smart Car Competition"
-    detail: Team captain
-    name_zh: 智能车竞赛全国一等奖（队长）
+  - name: Merit Student Award
+    detail: University of Chinese Academy of Sciences
+    date: "2026"
+  - name: "First Prize, National University Student Intelligent Car Competition"
+    detail: National Finals · Team captain
     date: "2024"
-  - name: "Second Prize, National Smart Car Competition"
-    detail: Team captain
-    name_zh: 智能汽车竞赛全国二等奖（队长）
+  - name: "Second Prize, National University Student Intelligent Car Competition"
+    detail: National Finals · Team captain
     date: "2023"

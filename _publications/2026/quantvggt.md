@@ -5,6 +5,7 @@ date: 2026-03-07 00:00:00 +0000
 selected: true
 pub: ICLR
 pub_date: 2026
+presentation: Poster
 abstract: Uses post-training quantization to reduce the memory and inference cost of VGGT while preserving 3D reconstruction quality.
 cover: /assets/quantvggt.jpg
 cover_width: 700

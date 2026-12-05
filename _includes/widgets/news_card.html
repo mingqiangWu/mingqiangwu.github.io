@@ -1,0 +1,17 @@
+<section id="news" class="card" aria-labelledby="news-heading">
+    <header class="card-heading">
+        <h2 id="news-heading">News</h2>
+    </header>
+    <ul class="news-list">
+        {% assign events = site.data.news | sort: 'date' | reverse %}
+        {% for event in events %}
+        <li>
+            <span class="news-date">
+                <time datetime="{{ event.date }}">{{ event.date | date: "%Y.%m" }}:</time>
+                <span class="news-celebration" aria-hidden="true">🎉</span>
+            </span>
+            <p><a href="{{ event.url | escape }}">{{ event.paper | escape }}</a> was accepted to <strong>{{ event.conference | escape }}</strong>.</p>
+        </li>
+        {% endfor %}
+    </ul>
+</section>

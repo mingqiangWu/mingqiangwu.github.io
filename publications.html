@@ -8,7 +8,7 @@ description: Publications by Mingqiang Wu (伍明强) on video generation and ef
 
 <div class="publication-index">
     <h1>Publications</h1>
-    {% assign pubs_by_year = site.publications | sort: "date" | reverse | group_by_exp: "paper", "paper.date | date: '%Y'" %}
+    {% assign pubs_by_year = site.publications | sort: "date" | reverse | group_by: "pub_date" %}
     {% for year in pubs_by_year %}
     <section id="year-{{ year.name }}" class="card" aria-labelledby="heading-{{ year.name }}">
         <header class="card-heading">
@@ -17,7 +17,7 @@ description: Publications by Mingqiang Wu (伍明强) on video generation and ef
         {% for item in year.items %}
             {% include widgets/publication_item.html item=item %}
         {% endfor %}
-        <p class="publication-note">* Equal contribution</p>
     </section>
     {% endfor %}
+    <p class="publication-note">* Equal contribution</p>
 </div>
